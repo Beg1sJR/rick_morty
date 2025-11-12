@@ -30,10 +30,10 @@ class ScaffoldWithNavBar extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(30),
                 color: isDark
-                    ? Colors.grey.shade900.withOpacity(0.7)
-                    : Colors.white.withOpacity(0.8),
+                    ? Colors.grey.shade900.withValues(alpha: 0.7)
+                    : Colors.white.withValues(alpha: 0.8),
                 border: Border.all(
-                  color: Colors.white.withOpacity(isDark ? 0.05 : 0.2),
+                  color: Colors.white.withValues(alpha: isDark ? 0.05 : 0.2),
                   width: 1.2,
                 ),
               ),
@@ -45,8 +45,8 @@ class ScaffoldWithNavBar extends StatelessWidget {
                   padding: const EdgeInsets.all(15),
                   color: isDark ? Colors.white70 : Colors.black54,
                   activeColor: Colors.deepPurpleAccent,
-                  tabBackgroundColor: theme.colorScheme.primary.withOpacity(
-                    0.08,
+                  tabBackgroundColor: theme.colorScheme.primary.withValues(
+                    alpha: 0.08,
                   ),
                   backgroundColor: Colors.transparent,
                   onTabChange: (index) => _onTap(context, index),

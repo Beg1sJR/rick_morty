@@ -12,8 +12,12 @@ import 'package:rick_morty/features/favorites/domain/repository/favorites.dart';
 import 'package:rick_morty/features/favorites/presentation/logic/bloc/favorites_bloc.dart';
 import 'package:rick_morty/features/main/data/data_source/characters.dart';
 import 'package:rick_morty/features/main/data/repository/characters.dart';
+import 'package:rick_morty/features/main/data/repository/characters_local.dart';
+import 'package:rick_morty/features/main/data/repository/characters_remote.dart';
 import 'package:rick_morty/features/main/domain/entity/cached_character.dart';
 import 'package:rick_morty/features/main/domain/repository/characters.dart';
+import 'package:rick_morty/features/main/domain/repository/characters_local.dart';
+import 'package:rick_morty/features/main/domain/repository/characters_remote.dart';
 import 'package:rick_morty/features/main/presentation/logic/bloc/characters_bloc.dart';
 import 'package:rick_morty/features/settings/data/repository/settings.dart';
 import 'package:rick_morty/features/settings/domain/repository/settings.dart';
@@ -91,8 +95,8 @@ Future<void> setupLocator() async {
   //repo
   getIt.registerLazySingleton<CharactersRepository>(
     () => CharactersRepositoryImpl(
-      charactersData: getIt<CharactersData>(),
-      cacheBox: getIt<Box<CachedCharacterEntity>>(),
+      remote: getIt<CharactersRemoteRepository>(),
+      local: getIt<CharactersLocalRepository>(),
     ),
   );
   log('character repository registered');
@@ -106,6 +110,18 @@ Future<void> setupLocator() async {
     SettingsRepositoryImpl(sharedPreferences: getIt<SharedPreferences>()),
   );
   log('settings repo registered');
+
+  getIt.registerLazySingleton<CharactersRemoteRepository>(
+    () =>
+        CharactersRemoteRepositoryImpl(charactersData: getIt<CharactersData>()),
+  );
+  log('characters remote repo registered');
+
+  getIt.registerLazySingleton<CharactersLocalRepository>(
+    () =>
+        CharactersLocalRepositoryImpl(box: getIt<Box<CachedCharacterEntity>>()),
+  );
+  log('characters remote repo registered');
 
   //bloc
   getIt.registerLazySingleton<CharactersBloc>(

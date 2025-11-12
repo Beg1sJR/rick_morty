@@ -1,3 +1,6 @@
+import 'dart:developer';
+
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rick_morty/features/favorites/domain/entity/character.dart';
@@ -34,23 +37,20 @@ class CharactersCard extends StatelessWidget {
                   topLeft: Radius.circular(16),
                   topRight: Radius.circular(16),
                 ),
-                child: Image.network(
-                  resultsModel.image ?? '',
-                  fit: BoxFit.fill,
+                child: CachedNetworkImage(
+                  imageUrl: resultsModel.image ?? '',
+                  placeholder: (context, url) =>
+                      Center(child: CircularProgressIndicator()),
+                  errorWidget: (context, url, error) => Container(
+                    color: theme.colorScheme.tertiary,
+                    height: 200,
+                    child: const Icon(Icons.image_not_supported),
+                  ),
+                  fit: BoxFit.cover,
                   height: 200,
                   width: double.infinity,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      height: 200,
-                      color: theme.canvasColor,
-                      child: Center(
-                        child: Icon(
-                          Icons.image_not_supported_outlined,
-                          color: Colors.grey.shade400,
-                        ),
-                      ),
-                    );
-                  },
+                  fadeInDuration: Duration(milliseconds: 0),
+                  fadeOutDuration: Duration(milliseconds: 0),
                 ),
               ),
               Padding(
@@ -64,9 +64,16 @@ class CharactersCard extends StatelessWidget {
                         Text(
                           resultsModel.name ?? 'No Data',
                           style: theme.textTheme.titleMedium,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
                         IconButton(
                           onPressed: () {
+                            log(
+                              resultsModel.image ??
+                                  'No IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII',
+                            );
+
                             final entity = CharacterEntity(
                               id: resultsModel.id ?? 0,
                               image: resultsModel.image ?? 'No data',

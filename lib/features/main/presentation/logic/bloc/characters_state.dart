@@ -1,40 +1,42 @@
 part of 'characters_bloc.dart';
 
-sealed class CharactersState extends Equatable {
-  const CharactersState();
-
-  @override
-  List<Object> get props => [];
-}
-
-final class CharactersInitial extends CharactersState {}
-
-final class CharactersLoading extends CharactersState {}
-
-final class CharactersLoadingMore extends CharactersState {
+class CharactersState extends Equatable {
   final List<ResultsModel> characters;
-
-  const CharactersLoadingMore({required this.characters});
-
-  @override
-  List<Object> get props => [characters];
-}
-
-final class CharactersLoaded extends CharactersState {
-  final List<ResultsModel> characters;
+  final int currentPage;
   final bool hasMore;
+  final bool isLoading;
+  final String? error;
 
-  const CharactersLoaded({required this.characters, required this.hasMore});
+  const CharactersState({
+    this.characters = const [],
+    this.currentPage = 1,
+    this.hasMore = true,
+    this.isLoading = false,
+    this.error,
+  });
+
+  CharactersState copyWith({
+    List<ResultsModel>? characters,
+    int? currentPage,
+    bool? hasMore,
+    bool? isLoading,
+    String? error,
+  }) {
+    return CharactersState(
+      characters: characters ?? this.characters,
+      currentPage: currentPage ?? this.currentPage,
+      hasMore: hasMore ?? this.hasMore,
+      isLoading: isLoading ?? this.isLoading,
+      error: error,
+    );
+  }
 
   @override
-  List<Object> get props => [characters, hasMore];
-}
-
-final class CharactersError extends CharactersState {
-  final String error;
-
-  const CharactersError({required this.error});
-
-  @override
-  List<Object> get props => [error];
+  List<Object?> get props => [
+    characters,
+    currentPage,
+    hasMore,
+    isLoading,
+    error,
+  ];
 }

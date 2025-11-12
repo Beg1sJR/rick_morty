@@ -17,9 +17,7 @@ class _MainPageState extends State<MainPage> {
   void initState() {
     super.initState();
 
-    _scrollController.addListener(() {
-      _onScroll();
-    });
+    _scrollController.addListener(_onScroll);
   }
 
   void _onScroll() {
@@ -38,48 +36,46 @@ class _MainPageState extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Main Page'), centerTitle: true),
+      appBar: AppBar(title: const Text('Main Page'), centerTitle: true),
       body: RefreshIndicator(
         onRefresh: () async {
-          context.read<CharactersBloc>().add(LoadCharacters());
+          _reloadPage(context);
         },
         child: BlocBuilder<CharactersBloc, CharactersState>(
           builder: (context, state) {
-            if (state is CharactersLoading) {
-              return Center(child: CircularProgressIndicator());
-            }
-            if (state is CharactersLoaded || state is CharactersLoadingMore) {
-              final characters = (state is CharactersLoaded)
-                  ? state.characters
-                  : (state as CharactersLoadingMore).characters;
-
-              return ListView.builder(
-                controller: _scrollController,
-                itemCount: characters.length + 1,
-                itemBuilder: (context, index) {
-                  if (index == characters.length) {
-                    return state is CharactersLoadingMore
-                        ? const Center(child: CircularProgressIndicator())
-                        : const SizedBox.shrink();
-                  }
-                  final result = characters[index];
-
-                  return CharactersCard(resultsModel: result);
-                },
-              );
-            }
-            if (state is CharactersError) {
+            if (state.error != null && state.characters.isEmpty) {
               return ErrorState(
-                error: state.error,
+                error: state.error!,
                 onRetry: () {
-                  context.read<CharactersBloc>().add(LoadCharacters());
+                  _reloadPage(context);
                 },
               );
             }
-            return Center(child: Text('Что то не так'));
+
+            if (state.isLoading && state.characters.isEmpty) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            final characters = state.characters;
+
+            return ListView.builder(
+              controller: _scrollController,
+              itemCount: characters.length + (state.hasMore ? 1 : 0),
+              itemBuilder: (context, index) {
+                if (index < characters.length) {
+                  return CharactersCard(resultsModel: characters[index]);
+                } else {
+                  return const CardShimmer();
+                }
+              },
+            );
           },
         ),
       ),
     );
+  }
+
+  void _reloadPage(BuildContext context) {
+    context.read<CharactersBloc>().add(LoadCharacters());
   }
 }

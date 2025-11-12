@@ -7,7 +7,7 @@ class CharactersData {
 
   CharactersData({required this.dio});
 
-  Future<CharactersModel> getCharacters({int page = 1}) async {
+  Future<CharactersModel> getCharacters(int page) async {
     final response = await dio.get(
       '${DataConstants.baseURl}/character',
       queryParameters: {'page': page},
