@@ -16,12 +16,11 @@ class CardShimmer extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Изображение-заглушка
           Container(
             height: 200,
             width: double.infinity,
-            decoration: const BoxDecoration(
-              color: Colors.grey,
+            decoration: BoxDecoration(
+              color: theme.colorScheme.tertiary,
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(16),
                 topRight: Radius.circular(16),
@@ -37,7 +36,7 @@ class CardShimmer extends StatelessWidget {
                   height: 18,
                   width: 150,
                   decoration: BoxDecoration(
-                    color: Colors.grey[400],
+                    color: theme.colorScheme.tertiary,
                     borderRadius: BorderRadius.circular(6),
                   ),
                 ),
@@ -46,7 +45,7 @@ class CardShimmer extends StatelessWidget {
                   height: 14,
                   width: 100,
                   decoration: BoxDecoration(
-                    color: Colors.grey[400],
+                    color: theme.colorScheme.tertiary,
                     borderRadius: BorderRadius.circular(6),
                   ),
                 ),
@@ -55,7 +54,7 @@ class CardShimmer extends StatelessWidget {
                   height: 14,
                   width: 120,
                   decoration: BoxDecoration(
-                    color: Colors.grey[400],
+                    color: theme.colorScheme.secondary,
                     borderRadius: BorderRadius.circular(6),
                   ),
                 ),
@@ -64,7 +63,7 @@ class CardShimmer extends StatelessWidget {
                   height: 14,
                   width: 90,
                   decoration: BoxDecoration(
-                    color: Colors.grey[400],
+                    color: theme.colorScheme.tertiary,
                     borderRadius: BorderRadius.circular(6),
                   ),
                 ),
